@@ -1,0 +1,30 @@
+{
+  "agendamentoValido": {
+    "nome": "João Silva Cypress",
+    "rua": "Rua das Flores",
+    "numero": "123",
+    "bairro": "Centro",
+    "cidade": "São Paulo",
+    "telefone": "11987654321",
+    "email": "joao.cypress@test.com",
+    "data": "2025-12-20"
+  },
+  "agendamentoInvalido": {
+    "nome": "",
+    "rua": "",
+    "numero": "",
+    "bairro": "",
+    "cidade": "",
+    "telefone": "123",
+    "email": "emailinvalido",
+    "data": ""
+  },
+  "adminCredentials": {
+    "email": "admin@coletareciclaveis.com",
+    "password": "admin123"
+  },
+  "invalidCredentials": {
+    "email": "invalido@test.com",
+    "password": "senhaerrada"
+  }
+}
