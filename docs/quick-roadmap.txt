@@ -1,0 +1,97 @@
+================================================================================
+                    ROADMAP VISUAL DO SISTEMA - VISÃO RÁPIDA
+================================================================================
+
+                              [NAVEGAÇÃO DO USUÁRIO]
+    
+    INÍCIO
+      |
+      ├─── [CIDADÃO] ─────────────────────────┐
+      |                                        |
+      └─── [ADMIN] ───┐                       ▼
+                       |              FORMULÁRIO AGENDAMENTO
+                       ▼                       |
+                    LOGIN ←──[401]──┐          ▼
+                       |            |    CONFIRMAÇÃO (Protocolo)
+                       ▼            |
+                 DASHBOARD ─────────┤
+                       |            |
+                       ▼            |
+                LISTA AGENDAMENTOS  |
+                       |            |
+                       ▼            |
+                   DETALHES ────────┘
+
+================================================================================
+                              [FLUXO DE AUTENTICAÇÃO]
+
+ 1. LOGIN FORM          2. BACKEND           3. RESPOSTA
+ ┌─────────────┐       ┌─────────────┐      ┌─────────────┐
+ │email: admin │  POST │ Busca User  │  JWT │   Token +   │
+ │pass: *****  │ ───► │ Valida Pass │ ───► │ User Data   │
+ └─────────────┘       │ Gera Token  │      └─────────────┘
+                       └─────────────┘              │
+                                                    ▼
+                                            [LocalStorage]
+                                                    │
+                                                    ▼
+                                            Rotas Protegidas
+
+================================================================================
+                              [ARQUITETURA DO SISTEMA]
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                               FRONTEND (React)                               │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  Pages          Components        Services         Context        Types      │
+│  - Login        - ProtectedRoute  - authService   - AuthContext  - User     │
+│  - Agendamento  - ErrorAlert      - agendamento   - useAuth()    - Agend.   │
+│  - Admin        - Header          - materialSvc                  - Material │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                       │
+                                    [HTTP]
+                                       │
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              BACKEND (Node.js)                               │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  Routes         Controllers       Services        Repository     Models      │
+│  /auth/*        AuthController    AuthService    UserRepo       User        │
+│  /agend/*       AgendController   AgendService   AgendRepo      Agendamento │
+│  /admin/*       + authMiddleware  MaterialSvc    MaterialRepo   Material    │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                       │
+                                    [SQL]
+                                       │
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                             DATABASE (PostgreSQL)                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  TABLES:        users    agendamentos    materiais    agendamento_materiais │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                              [TECNOLOGIAS USADAS]
+
+    FRONTEND                 BACKEND                 TESTING
+    ─────────               ─────────               ─────────
+    • React 18              • Node.js               • Jest
+    • TypeScript            • Express.js            • Cypress
+    • Vite                  • JavaScript OO         • E2E Tests
+    • Tailwind CSS          • TypeORM               
+    • Axios                 • PostgreSQL            
+    • React Router          • JWT + Bcrypt          
+
+================================================================================
+                              [FLUXO DE DADOS]
+
+ AGENDAMENTO (Público):
+ ┌──────┐    ┌──────┐    ┌────────┐    ┌──────┐    ┌──────────┐
+ │ Form │───►│ POST │───►│Backend │───►│ Save │───►│ Protocolo│
+ └──────┘    └──────┘    └────────┘    └──────┘    └──────────┘
+
+ ADMIN (Protegido):
+ ┌──────┐    ┌──────┐    ┌────────┐    ┌──────┐    ┌──────────┐
+ │Login │───►│Token │───►│ Auth   │───►│ List │───►│ Gerenciar│
+ └──────┘    └──────┘    │ Check  │    └──────┘    └──────────┘
+                         └────────┘
+
+================================================================================

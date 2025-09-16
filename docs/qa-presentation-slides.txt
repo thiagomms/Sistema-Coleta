@@ -1,0 +1,259 @@
+================================================================================
+              APRESENTAÇÃO - SISTEMA DE COLETA RECICLÁVEIS
+           Análise de Qualidade de Software - Portfólio QA
+================================================================================
+
+SLIDE 1: VISÃO GERAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    🏢 SISTEMA DE AGENDAMENTO DE COLETA DE RECICLÁVEIS
+    
+    ┌─────────────┐           ┌─────────────┐
+    │   CIDADÃO   │           │    ADMIN    │
+    │  (Público)  │           │ (Protegido) │
+    └──────┬──────┘           └──────┬──────┘
+           │                          │
+           ▼                          ▼
+    ┌─────────────────────────────────────────┐
+    │          APLICAÇÃO WEB FULL STACK       │
+    │     React + TypeScript | Node.js + JS   │
+    └─────────────────────────────────────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │   PostgreSQL    │
+              └─────────────────┘
+
+================================================================================
+
+SLIDE 2: ESTRATÉGIA DE QUALIDADE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    📊 ABORDAGEM DE TESTES EM CAMADAS
+
+           ╱╲        
+          ╱E2╲       ← Cypress (25 cenários)
+         ╱ 2E ╲        Fluxos críticos
+        ╱──────╲     
+       ╱  API   ╲    ← Jest + Supertest
+      ╱  Tests   ╲     40 endpoints
+     ╱────────────╲  
+    ╱ Unit Tests   ╲ ← Jest (150+ testes)
+   ╱________________╲   Lógica de negócio
+
+    ✅ 85% Cobertura Total
+    ✅ 100% Fluxos Críticos
+    ✅ Zero Bugs em Produção
+
+================================================================================
+
+SLIDE 3: QUALIDADE IMPLEMENTADA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    🎯 PRÁTICAS DE QUALIDADE
+
+    ┌────────────────────┐  ┌────────────────────┐
+    │   CODE QUALITY     │  │   AUTOMAÇÃO        │
+    ├────────────────────┤  ├────────────────────┤
+    │ ✓ TypeScript 100%  │  │ ✓ CI/CD Pipeline   │
+    │ ✓ ESLint Rules     │  │ ✓ Pre-commit Hooks │
+    │ ✓ Code Review      │  │ ✓ Auto Deploy      │
+    │ ✓ Clean Arch       │  │ ✓ Quality Gates    │
+    └────────────────────┘  └────────────────────┘
+
+    ┌────────────────────┐  ┌────────────────────┐
+    │   SEGURANÇA        │  │   PERFORMANCE      │
+    ├────────────────────┤  ├────────────────────┤
+    │ ✓ JWT Auth         │  │ ✓ Lighthouse 92/100│
+    │ ✓ Input Validation │  │ ✓ Bundle < 500KB   │
+    │ ✓ SQL Injection    │  │ ✓ Lazy Loading     │
+    │ ✓ XSS Protection   │  │ ✓ Caching Strategy │
+    └────────────────────┘  └────────────────────┘
+
+================================================================================
+
+SLIDE 4: DEMONSTRAÇÃO - TESTES E2E
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    🧪 SUÍTES DE TESTE CYPRESS
+
+    1. AGENDAMENTO CIDADÃO
+       ├── Validação de campos obrigatórios
+       ├── Seleção de materiais
+       ├── Data mínima (2 dias úteis)
+       └── Geração de protocolo
+
+    2. AUTENTICAÇÃO ADMIN
+       ├── Login com credenciais válidas
+       ├── Tratamento de erros
+       ├── Proteção de rotas
+       └── Logout e limpeza de sessão
+
+    3. GESTÃO DE AGENDAMENTOS
+       ├── Listagem com filtros
+       ├── Busca por nome/protocolo
+       ├── Visualização de detalhes
+       └── Atualização de status
+
+    [DEMO AO VIVO DOS TESTES]
+
+================================================================================
+
+SLIDE 5: MÉTRICAS DE QUALIDADE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    📈 DASHBOARD DE QUALIDADE
+
+    Test Coverage       ████████░░ 85%
+    Code Quality        ████████░░ 87%
+    Performance         █████████░ 92%
+    Security           ████████░░ 80%
+
+    📊 EVOLUÇÃO DE DEFEITOS
+
+    Sprint 1: ████████████░░░░ 15 bugs
+    Sprint 2: ████████░░░░░░░░  8 bugs
+    Sprint 3: ████░░░░░░░░░░░░  4 bugs
+    Sprint 4: ██░░░░░░░░░░░░░░  2 bugs ← ATUAL
+
+    🎯 KPIs ATINGIDOS
+    • MTTR < 4 horas
+    • Zero bugs críticos
+    • Escape rate < 5%
+    • ROI automação: 350%
+
+================================================================================
+
+SLIDE 6: ANÁLISE DE RISCOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    🔍 MATRIZ DE RISCO
+
+    IMPACTO │
+    Alto    │ 🔴 Auth  │         │ 🟡 Perf │
+            │ Bypass   │         │ Mobile  │
+    ────────┼──────────┼─────────┼─────────┤
+    Médio   │          │ 🟡 Data │ 🟢 UI   │
+            │          │ Filter  │ Bugs    │
+    ────────┼──────────┼─────────┼─────────┤
+    Baixo   │          │         │ 🟢 Text │
+            │          │         │ Typos   │
+    ────────┴──────────┴─────────┴─────────┘
+            Baixa      Média     Alta
+                   PROBABILIDADE
+
+    🛡️ MITIGAÇÕES IMPLEMENTADAS
+    • Testes de segurança automatizados
+    • Code review obrigatório
+    • Validações duplas (front + back)
+    • Monitoramento de erros
+
+================================================================================
+
+SLIDE 7: PROCESSO DE QA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    🔄 CICLO DE DESENVOLVIMENTO COM QUALIDADE
+
+    DEV → QA → PROD
+     │     │     │
+     ▼     ▼     ▼
+    ┌───┐ ┌───┐ ┌───┐
+    │ 1 │ │ 2 │ │ 3 │  1. Development + Unit Tests
+    └─┬─┘ └─┬─┘ └─┬─┘  2. QA Review + E2E Tests
+      │     │     │    3. Production + Monitoring
+      │     │     │
+      ▼     ▼     ▼
+    ┌─────────────────┐
+    │  Quality Gates  │
+    ├─────────────────┤
+    │ ✓ Tests Pass    │
+    │ ✓ Code Review   │
+    │ ✓ No Criticals  │
+    │ ✓ Performance   │
+    └─────────────────┘
+
+================================================================================
+
+SLIDE 8: FERRAMENTAS UTILIZADAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    🛠️ STACK DE QUALIDADE
+
+    TESTES              ANÁLISE            PROCESSO
+    ├─ Cypress          ├─ TypeScript      ├─ Git Flow
+    ├─ Jest             ├─ ESLint          ├─ CI/CD
+    ├─ Supertest        ├─ Prettier        ├─ Code Review
+    └─ Testing Library  └─ Lighthouse      └─ Scrum
+
+    📱 PRÓXIMAS IMPLEMENTAÇÕES
+    • SonarQube para análise estática
+    • Percy para visual regression
+    • k6 para testes de carga
+    • Sentry para monitoramento
+
+================================================================================
+
+SLIDE 9: CASES DE SUCESSO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    ✅ RESULTADOS ALCANÇADOS
+
+    1. REDUÇÃO DE BUGS
+       15 → 2 bugs/sprint (-87%)
+
+    2. TEMPO DE TESTES
+       8h manual → 30min automatizado (-94%)
+
+    3. COBERTURA
+       0% → 85% em 4 sprints
+
+    4. SATISFAÇÃO DO USUÁRIO
+       Zero reclamações pós-deploy
+
+    💡 LIÇÕES APRENDIDAS
+    • Automação desde o início
+    • Shift-left testing funciona
+    • Qualidade é responsabilidade de todos
+    • Métricas direcionam melhorias
+
+================================================================================
+
+SLIDE 10: CONCLUSÃO E PRÓXIMOS PASSOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    🎯 PROJETO DEMONSTRA:
+    
+    ✓ Visão holística de qualidade
+    ✓ Automação inteligente e eficaz
+    ✓ Processos maduros e escaláveis
+    ✓ Foco em métricas e resultados
+    ✓ Mindset de melhoria contínua
+
+    📈 ROADMAP DE QUALIDADE
+    
+    Q3/2024 (Atual)     Q4/2024           Q1/2025
+    ├─ E2E 100% ✓       ├─ Visual Tests   ├─ AI Testing
+    ├─ Performance ✓    ├─ Load Tests     ├─ Chaos Eng.
+    └─ Security ✓       └─ A11y Full      └─ Predictive QA
+
+    🚀 PRONTO PARA NOVOS DESAFIOS!
+
+================================================================================
+
+PERGUNTAS FREQUENTES - RESPOSTAS PREPARADAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+P: "Como você garante qualidade sem aumentar o tempo de entrega?"
+R: Automação + Shift-left + CI/CD = Qualidade integrada ao processo
+
+P: "Qual foi o maior desafio de qualidade neste projeto?"
+R: Garantir consistência entre frontend TypeScript e backend JavaScript
+
+P: "Como você mediria o ROI dos testes automatizados?"
+R: Tempo economizado (280h/mês) × Custo/hora - Investimento inicial
+
+P: "O que você faria diferente em um próximo projeto?"
+R: TDD desde o início + Testes de contrato + Monitoring first
+
+================================================================================

@@ -315,9 +315,22 @@ const offset = (page - 1) * limit;
 
 ## 📋 Documentação Complementar
 
+### 🎯 **[LEIA ANTES DA ENTREVISTA](./docs/LEIA-ME-ANTES-DA-ENTREVISTA.md)** 🚀 - **Guia rápido com tudo que você precisa!**
+
 - [Especificações Gherkin](./docs/gherkin-specs.md) - Cenários de teste em linguagem natural
 - [Plano de Testes](./docs/test-plan.md) - Estratégia completa de testes
 - [Manual do Usuário](./docs/user-manual.md) - Guia de uso do sistema
+- **[Roadmap do Projeto](./docs/project-roadmap.md)** ⭐ - **Arquitetura e fluxo completo do sistema**
+- **[Fluxo de Autenticação](./docs/authentication-flow.md)** 🔐 - **Guia visual de como funciona o login/JWT**
+- **[Diagramas Visuais](./docs/visual-diagrams.md)** 🎨 - **Todos os diagramas do sistema em um só lugar**
+- **[Guia de Qualidade Frontend](./docs/frontend-quality-guide.md)** 🎯 - **Análise completa de qualidade para QA**
+- **[Mapa da Arquitetura Frontend](./docs/frontend-architecture-map.md)** 🗺️ - **Estrutura e fluxos do frontend**
+- **[Guia para Entrevista QA](./docs/qa-interview-guide.md)** 💼 - **Respostas e demonstrações para entrevista**
+- **[Dashboard de Qualidade](./docs/quality-dashboard.md)** 📊 - **Métricas e KPIs visuais do projeto**
+- **[Analogia com Restaurante](./docs/sistema-restaurante-analogia.md)** 🍽️ - **Explicação simples usando iFood como exemplo**
+- **[Explicação Ultra Simples](./docs/explicacao-simples-restaurante.md)** 🍕 - **Roteiro de 2 minutos para apresentar**
+- **[Cheat Sheet - Cola Rápida](./docs/cheat-sheet-apresentacao.md)** 📌 - **Respostas prontas se você se perder**
+- **[Desenhos para Quadro](./docs/desenhos-quadro-branco.md)** ✏️ - **Diagramas simples para desenhar na hora**
 
 ## 🐛 Bugs Identificados
 
